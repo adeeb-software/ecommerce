@@ -1,5 +1,4 @@
 import { Button } from "@/components/ui/button";
-
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -8,24 +7,29 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
 } from "@/components/ui/navigation-menu";
-export default function Navbar() {
+import { Link } from "react-router-dom";
+import { SidebarTrigger } from "../ui/sidebar";
+
+export default function AppNavbar() {
   return (
     <header className="w-full border-b bg-background">
       <div className="container mx-auto flex h-14 items-center justify-between px-4">
+      <SidebarTrigger  />
         <div className="text-lg font-bold">E-Commerce</div>
         <NavigationMenu className="hidden md:flex">
           <NavigationMenuList>
             <NavigationMenuItem>
               <NavigationMenuTrigger>Menu</NavigationMenuTrigger>
-
               <NavigationMenuContent>
                 <ul className="grid gap-2 p-4 w-50">
                   <li>
-                    <NavigationMenuLink href="/">Main</NavigationMenuLink>
+                    <NavigationMenuLink asChild>
+                      <Link to="/">Main</Link>
+                    </NavigationMenuLink>
                   </li>
                   <li>
-                    <NavigationMenuLink href="/products">
-                      products
+                    <NavigationMenuLink asChild>
+                      <Link to="/products">Products</Link>
                     </NavigationMenuLink>
                   </li>
                 </ul>
