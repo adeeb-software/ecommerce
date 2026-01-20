@@ -1,4 +1,4 @@
-import { Calendar, Home, Inbox, Search, Settings } from "lucide-react";
+import { Calendar, Home, Inbox, Search, Settings, Bitcoin } from "lucide-react";
 import {
   Sidebar,
   SidebarContent,
@@ -18,6 +18,13 @@ const items = [
     url: "/",
     icon: Home,
   },
+  {
+    title: "second page",
+
+    url: "/second",
+    icon: Bitcoin,
+  },
+
   {
     title: "Inbox",
     url: "/inbox",

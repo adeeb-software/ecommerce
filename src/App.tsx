@@ -1,6 +1,8 @@
 import { Routes, Route } from "react-router-dom";
 import AppShell from "@/components/layout/app-shell";
 import { Button } from "@/components/ui/button";
+import { ThemeProvider } from "@/components/themes/theme-provider";
+import SecondPage from "./pages/SecondPage";
 
 // Home page component
 function HomePage() {
@@ -15,11 +17,14 @@ function HomePage() {
 // Default App component with routing
 export default function App() {
   return (
-    <Routes>
-      <Route path="/" element={<AppShell />}>
-        <Route index element={<HomePage />} />
-        {/* Add more routes here as needed */}
-      </Route>
-    </Routes>
+    <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
+      <Routes>
+        <Route path="/" element={<AppShell />}>
+          <Route index element={<HomePage />} />
+          {/* Add more routes here as needed */}
+          <Route path="second" element={<SecondPage />} />
+        </Route>
+      </Routes>
+    </ThemeProvider>
   );
 }
