@@ -1,4 +1,15 @@
-import { Calendar, Home, Inbox, Search, Settings, Bitcoin } from "lucide-react";
+// import * as React from "react";
+import {
+  Calendar,
+  Home,
+  Inbox,
+  Search,
+  Settings,
+  Bitcoin,
+  List,
+  ShoppingCart as Cart,
+  Navigation,
+} from "lucide-react";
 import {
   Sidebar,
   SidebarContent,
@@ -10,7 +21,20 @@ import {
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
 import { Link } from "react-router-dom";
+import LogoutButton from "../LogoutButton";
+import { Button } from "@/components/ui/button";
 
+// import {
+//   DropdownMenu,
+//   DropdownMenuContent,
+//   DropdownMenuGroup,
+//   DropdownMenuLabel,
+//   DropdownMenuRadioGroup,
+//   DropdownMenuRadioItem,
+//   DropdownMenuTrigger,
+// } from "@/components/ui/dropdown-menu";
+import { LanguageDropdown } from "@/hooks/language";
+import { t } from "i18next";
 // Menu items
 const items = [
   {
@@ -19,10 +43,19 @@ const items = [
     icon: Home,
   },
   {
-    title: "second page",
-
+    title: "Second page",
     url: "/second",
     icon: Bitcoin,
+  },
+  {
+    title: "Products",
+    url: "/products",
+    icon: List,
+  },
+  {
+    title: "Cart",
+    url: "/Cart",
+    icon: Cart,
   },
 
   {
@@ -30,6 +63,7 @@ const items = [
     url: "/inbox",
     icon: Inbox,
   },
+
   {
     title: "Calendar",
     url: "/calendar",
@@ -46,13 +80,12 @@ const items = [
     icon: Settings,
   },
 ];
-
 export function AppSidebar() {
   return (
     <Sidebar>
       <SidebarContent>
         <SidebarGroup>
-          <SidebarGroupLabel>Navigation</SidebarGroupLabel>
+          <SidebarGroupLabel>{t("Navigation")}</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
               {items.map((item) => (
@@ -60,7 +93,7 @@ export function AppSidebar() {
                   <SidebarMenuButton asChild>
                     <Link to={item.url}>
                       <item.icon />
-                      <span>{item.title}</span>
+                      <span>{t(item.title)}</span>
                     </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
@@ -68,6 +101,15 @@ export function AppSidebar() {
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
+        {/* 🔽 Language switcher */}
+        <div className="px-2 mt-4">
+          <LanguageDropdown />
+        </div>
+
+        {/* Logout button at the bottom */}
+        <div className="mt-auto">
+          <LogoutButton />
+        </div>
       </SidebarContent>
     </Sidebar>
   );

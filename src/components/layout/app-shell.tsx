@@ -9,7 +9,7 @@ import AppNavbar from "./app-navbar";
  */
 export default function AppShell() {
   return (
-    <SidebarProvider>
+    <SidebarProvider dir="ltr">
       <div className="flex min-h-screen w-screen">
         <AppSidebar />
         <div className="flex flex-col w-full">
