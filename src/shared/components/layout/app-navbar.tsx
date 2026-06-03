@@ -13,6 +13,7 @@ import { SidebarTrigger } from "../ui/sidebar";
 import { ModeToggle } from "../toggle/mode-toggle";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/shared/lib/utils";
+import { AppLogo } from "./app-logo";
 
 export default function AppNavbar() {
   const { t, i18n } = useTranslation();
@@ -38,13 +39,15 @@ export default function AppNavbar() {
       )}
     >
       <div className="container mx-auto flex h-14 items-center justify-between gap-3 px-4">
-        <SidebarTrigger
-          className={cn(
-            "text-primary dark:text-foreground",
-            isRtl && "scale-x-[-1]",
-          )}
-        />
-        <div className="text-lg font-bold">{t("app.brand")}</div>
+        <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-3">
+          <SidebarTrigger
+            className={cn(
+              "shrink-0 text-primary dark:text-foreground",
+              isRtl && "scale-x-[-1]",
+            )}
+          />
+          <AppLogo className="min-w-0" />
+        </div>
         <NavigationMenu className="hidden md:flex [&_[data-slot=navigation-menu-trigger]]:text-primary dark:[&_[data-slot=navigation-menu-trigger]]:text-foreground">
           <NavigationMenuList>
             <NavigationMenuItem>

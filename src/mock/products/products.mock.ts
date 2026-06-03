@@ -1,5 +1,6 @@
 import {
   getProducts as getProductsFromDb,
+  markProductDeleted,
   saveProducts,
   type MockProduct,
 } from "../db/products";
@@ -43,5 +44,6 @@ export async function mockDeleteProduct(id: number): Promise<void> {
     return rejectWith("Product not found", 404);
   }
 
-  saveProducts(products.filter((product) => product.id !== id));
+  // حذف للجلسة فقط — بعد refresh تعود المنتجات من الكتالوج
+  markProductDeleted(id);
 }

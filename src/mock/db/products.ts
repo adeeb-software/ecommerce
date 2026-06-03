@@ -18,8 +18,13 @@ export interface MockProduct {
 
 export const PRODUCTS_STORAGE_KEY = "mock_products";
 export const PRODUCTS_SEED_VERSION_KEY = "mock_products_seed_version";
+/** @deprecated كان يُستخدم لـ sessionStorage — يُزال عند التحميل */
+const LEGACY_DELETED_SESSION_KEY = "mock_products_deleted_ids";
 /** زِد الرقم عند تحديث قائمة المنتجات أو الصور */
-export const PRODUCTS_SEED_VERSION = 2;
+export const PRODUCTS_SEED_VERSION = 4;
+
+/** يُصفَّر تلقائياً عند refresh (إعادة تحميل الصفحة) */
+const deletedProductIds = new Set<number>();
 
 function buildSeedProducts(): MockProduct[] {
   const diamondProducts: MockProduct[] = DIAMOND_IMAGE_FILES.map(
@@ -50,7 +55,31 @@ function buildSeedProducts(): MockProduct[] {
 
 export const SEED_PRODUCTS: MockProduct[] = buildSeedProducts();
 
-export function getProducts(): MockProduct[] {
+function clearLegacyDeletedStorage(): void {
+  try {
+    sessionStorage.removeItem(LEGACY_DELETED_SESSION_KEY);
+  } catch {
+    /* ignore */
+  }
+}
+
+/** يعيد المنتجات الافتراضية إن حُذفت نهائياً من localStorage سابقاً */
+function mergeCatalogWithSeed(catalog: MockProduct[]): MockProduct[] {
+  const byId = new Map<number, MockProduct>();
+
+  for (const product of SEED_PRODUCTS) {
+    byId.set(product.id, product);
+  }
+  for (const product of catalog) {
+    byId.set(product.id, product);
+  }
+
+  return Array.from(byId.values()).sort((a, b) => a.id - b.id);
+}
+
+function loadCatalog(): MockProduct[] {
+  clearLegacyDeletedStorage();
+
   const seedVersion = getItem<number>(PRODUCTS_SEED_VERSION_KEY, 0);
 
   if (seedVersion !== PRODUCTS_SEED_VERSION) {
@@ -64,7 +93,21 @@ export function getProducts(): MockProduct[] {
     setItem(PRODUCTS_STORAGE_KEY, SEED_PRODUCTS);
     return [...SEED_PRODUCTS];
   }
-  return stored;
+
+  const merged = mergeCatalogWithSeed(stored);
+  if (merged.length !== stored.length) {
+    setItem(PRODUCTS_STORAGE_KEY, merged);
+  }
+
+  return merged;
+}
+
+export function getProducts(): MockProduct[] {
+  return loadCatalog().filter((product) => !deletedProductIds.has(product.id));
+}
+
+export function markProductDeleted(id: number): void {
+  deletedProductIds.add(id);
 }
 
 export function saveProducts(products: MockProduct[]): void {
