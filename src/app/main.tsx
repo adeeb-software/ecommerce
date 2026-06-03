@@ -14,7 +14,7 @@ createRoot(document.getElementById("root")!).render(
     <AuthProvider>
       <CartProvider>
         <BrowserRouter>
-          <DirectionProvider direction="rtl">
+          <DirectionProvider>
             <AppRoutes />
             <Toaster position="top-right" />
           </DirectionProvider>

@@ -13,9 +13,10 @@ import {
 } from "../../../shared/components/ui/card";
 import { Input } from "../../../shared/components/ui/input";
 import { Label } from "../../../shared/components/ui/label";
-import { t } from "i18next";
+import { useTranslation } from "react-i18next";
 
 const Login = () => {
+  const { t } = useTranslation();
   const auth = useContext(AuthContext);
   const navigate = useNavigate();
 
@@ -31,7 +32,7 @@ const Login = () => {
 
     try {
       await auth.login(email, password);
-      navigate("/"); // بعد تسجيل الدخول
+      navigate("/");
     } catch (err) {
       setError("Login failed. Check your credentials.");
       console.error(err);
@@ -39,27 +40,25 @@ const Login = () => {
   };
 
   return (
-    <div className=" flex items-center justify-center">
+    <div className="flex items-center justify-center">
       <Card className="w-full max-w-sm">
         <CardHeader>
-          <CardTitle>{t("Login to your account")}</CardTitle>
+          <CardTitle>{t("auth.loginTitle")}</CardTitle>
 
-          <CardDescription>
-            {t("Enter your email below to login to your account")}
-          </CardDescription>
+          <CardDescription>{t("auth.loginDescription")}</CardDescription>
 
           <CardAction>
             <Button variant="link" onClick={() => navigate("/signup")}>
-              {t("Sign Up")}
+              {t("auth.signup")}
             </Button>
           </CardAction>
         </CardHeader>
 
         <CardContent>
-          <form>
+          <form onSubmit={handleSubmit}>
             <div className="flex flex-col gap-6">
               <div className="grid gap-2">
-                <Label htmlFor="email">{t("Email")}</Label>
+                <Label htmlFor="email">{t("auth.email")}</Label>
 
                 <Input
                   id="email"
@@ -73,13 +72,13 @@ const Login = () => {
 
               <div className="grid gap-2">
                 <div className="flex items-center">
-                  <Label htmlFor="password">{t("Password")}</Label>
+                  <Label htmlFor="password">{t("auth.password")}</Label>
 
                   <a
                     href="#"
                     className="ml-auto inline-block text-sm underline-offset-4 hover:underline"
                   >
-                    {t("Forgot your password?")}
+                    {t("auth.forgotPassword")}
                   </a>
                 </div>
 
@@ -91,6 +90,7 @@ const Login = () => {
                   onChange={(e) => setPassword(e.target.value)}
                 />
               </div>
+
               {error && <p style={{ color: "red" }}>{error}</p>}
             </div>
           </form>
@@ -98,11 +98,11 @@ const Login = () => {
 
         <CardFooter className="flex-col gap-2">
           <Button type="submit" className="w-full" onClick={handleSubmit}>
-            {t("Login")}
+            {t("auth.login")}
           </Button>
 
           <Button variant="outline" className="w-full">
-            {t("Login with Google")}
+            {t("auth.loginWithGoogle")}
           </Button>
         </CardFooter>
       </Card>

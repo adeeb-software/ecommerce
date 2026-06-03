@@ -1,9 +1,14 @@
-import apiClient from "../../../core/api/client";
-// types
+import {
+  mockLogin,
+  mockLogout,
+  mockSignup,
+} from "../../../mock/auth/auth.mock";
+
 export interface LoginRequest {
   email: string;
   password: string;
 }
+
 export interface LoginResponse {
   token: string;
   user: {
@@ -19,18 +24,10 @@ export interface SignupRequest {
   password: string;
 }
 
-// Auth APIs
+export const login = async (data: LoginRequest): Promise<LoginResponse> =>
+  mockLogin(data);
 
-export const login = async (data: LoginRequest): Promise<LoginResponse> => {
-  const response = await apiClient.post<LoginResponse>("/auth/login", data);
+export const signup = async (data: SignupRequest): Promise<void> =>
+  mockSignup(data);
 
-  return response.data;
-};
-
-export const signup = async (data: SignupRequest): Promise<void> => {
-  await apiClient.post("/users", data);
-};
-
-export const logout = async (): Promise<void> => {
-  await apiClient.post("/auth/logout");
-};
+export const logout = async (): Promise<void> => mockLogout();

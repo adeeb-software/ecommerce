@@ -1,5 +1,3 @@
-"use client";
-
 import { Button } from "../components/ui/button";
 import {
   DropdownMenu,
@@ -10,39 +8,34 @@ import {
   DropdownMenuRadioItem,
   DropdownMenuTrigger,
 } from "../../shared/components/ui/dropdown-menu";
-import { t } from "i18next";
 import { useTranslation } from "react-i18next";
 
 export function LanguageDropdown() {
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const currentLang = i18n.resolvedLanguage ?? i18n.language;
 
   const changeLanguage = (lang: "en" | "ar") => {
-    if (i18n.language === lang) return;
-    // useEffect(() => {
-    i18n.changeLanguage(lang);
-    // }, []);
-
-    alert(`Language changed to ${lang}`);
-    localStorage.setItem("lang", lang);
+    if (currentLang.startsWith(lang)) return;
+    void i18n.changeLanguage(lang);
   };
 
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="outline">🌐 {t("Language")}</Button>
+        <Button variant="outline">🌐 {t("language.label")}</Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-32">
         <DropdownMenuGroup>
-          <DropdownMenuLabel>{t("Select language")}</DropdownMenuLabel>
+          <DropdownMenuLabel>{t("language.select")}</DropdownMenuLabel>
           <DropdownMenuRadioGroup
-            value={i18n.language}
+            value={currentLang.startsWith("ar") ? "ar" : "en"}
             onValueChange={(value) => changeLanguage(value as "en" | "ar")}
           >
             <DropdownMenuRadioItem value="en">
-              {t("English")}
+              {t("language.english")}
             </DropdownMenuRadioItem>
             <DropdownMenuRadioItem value="ar">
-              {t("Arabic")}
+              {t("language.arabic")}
             </DropdownMenuRadioItem>
           </DropdownMenuRadioGroup>
         </DropdownMenuGroup>

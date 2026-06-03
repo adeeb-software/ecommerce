@@ -5,10 +5,11 @@ import type { ProductsResposne } from "../api/products.ts";
 import ProductCard from "../components/ProductCard.tsx";
 import { useCart } from "../../cart/context/CartContext.tsx";
 import CreateProductModal from "../components/CreateProduct.tsx";
-import { t } from "i18next";
+import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
 const ProductsPage = () => {
+  const { t } = useTranslation();
   const { addToCart } = useCart();
   // const handleAddToCart = (product: ProductsResposne) => {
   //   addToCart(product);
@@ -32,7 +33,7 @@ const ProductsPage = () => {
   }, []);
 
   if (loading) {
-    return <p>{t("Loading products...")}</p>;
+    return <p>{t("products.loading")}</p>;
   }
 
   if (error) {
@@ -52,7 +53,7 @@ const ProductsPage = () => {
 
   return (
     <div>
-      <h1>{t("Products")}</h1>
+      <h1>{t("products.title")}</h1>
 
       <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 p-4 gap-6">
         {products.map((product) => (

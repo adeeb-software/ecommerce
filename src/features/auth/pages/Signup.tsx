@@ -15,9 +15,10 @@ import {
 } from "../../../shared/components/ui/card";
 import { Input } from "../../../shared/components/ui/input";
 import { Label } from "../../../shared/components/ui/label";
-import { t } from "i18next";
+import { useTranslation } from "react-i18next";
 
 const Signup = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
 
   const [name, setName] = useState("");
@@ -33,7 +34,7 @@ const Signup = () => {
 
     try {
       await signup({ name, email, password });
-      navigate("/login"); // بعد إنشاء الحساب
+      navigate("/login");
     } catch (err) {
       setError("Signup failed. Please try again.");
       console.error(err);
@@ -46,14 +47,15 @@ const Signup = () => {
     <div className="flex items-center justify-center">
       <Card className="w-full max-w-sm">
         <CardHeader>
-          <CardTitle>{t("Create an account")}</CardTitle>
+          <CardTitle>{t("auth.createAccount")}</CardTitle>
+
           <CardDescription>
-            {t("Enter your details below to create your account")}
+            {t("auth.createAccountDescription")}
           </CardDescription>
 
           <CardAction>
             <Button variant="link" onClick={() => navigate("/login")}>
-              {t("Login")}
+              {t("auth.login")}
             </Button>
           </CardAction>
         </CardHeader>
@@ -62,7 +64,7 @@ const Signup = () => {
           <form onSubmit={handleSubmit}>
             <div className="flex flex-col gap-6">
               <div className="grid gap-2">
-                <Label htmlFor="name">{t("Name")}</Label>
+                <Label htmlFor="name">{t("auth.name")}</Label>
                 <Input
                   id="name"
                   value={name}
@@ -72,7 +74,7 @@ const Signup = () => {
               </div>
 
               <div className="grid gap-2">
-                <Label htmlFor="email">{t("Email")}</Label>
+                <Label htmlFor="email">{t("auth.email")}</Label>
                 <Input
                   id="email"
                   type="email"
@@ -83,7 +85,7 @@ const Signup = () => {
               </div>
 
               <div className="grid gap-2">
-                <Label htmlFor="password">{t("Password")}</Label>
+                <Label htmlFor="password">{t("auth.password")}</Label>
                 <Input
                   id="password"
                   type="password"
@@ -97,7 +99,7 @@ const Signup = () => {
             </div>
 
             <Button type="submit" className="w-full mt-6" disabled={loading}>
-              {loading ? "Creating account..." : t("Sign Up")}
+              {loading ? t("auth.creatingAccount") : t("auth.signup")}
             </Button>
           </form>
         </CardContent>

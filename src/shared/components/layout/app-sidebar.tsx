@@ -1,4 +1,3 @@
-// import * as React from "react";
 import {
   Calendar,
   Home,
@@ -8,7 +7,6 @@ import {
   Bitcoin,
   List,
   ShoppingCart as Cart,
-  Navigation,
 } from "lucide-react";
 import {
   Sidebar,
@@ -22,78 +20,40 @@ import {
 } from "../../../shared/components/ui/sidebar";
 import { Link } from "react-router-dom";
 import LogoutButton from "../toggle/LogoutButton";
-import { Button } from "../../../shared/components/ui/button";
-
-// import {
-//   DropdownMenu,
-//   DropdownMenuContent,
-//   DropdownMenuGroup,
-//   DropdownMenuLabel,
-//   DropdownMenuRadioGroup,
-//   DropdownMenuRadioItem,
-//   DropdownMenuTrigger,
-// } from "@/components/ui/dropdown-menu";
 import { LanguageDropdown } from "@/shared/hooks/language";
-import { t } from "i18next";
-// Menu items
+import { useTranslation } from "react-i18next";
+
 const items = [
-  {
-    title: "Home",
-    url: "/",
-    icon: Home,
-  },
-  {
-    title: "Second page",
-    url: "/second",
-    icon: Bitcoin,
-  },
-  {
-    title: "Products",
-    url: "/products",
-    icon: List,
-  },
-  {
-    title: "Cart",
-    url: "/Cart",
-    icon: Cart,
-  },
+  { titleKey: "navigation.home", url: "/", icon: Home },
+  { titleKey: "navigation.secondPage", url: "/second", icon: Bitcoin },
+  { titleKey: "navigation.products", url: "/products", icon: List },
+  { titleKey: "navigation.cart", url: "/cart", icon: Cart },
+  { titleKey: "navigation.inbox", url: "/inbox", icon: Inbox },
+  { titleKey: "navigation.calendar", url: "/calendar", icon: Calendar },
+  { titleKey: "navigation.search", url: "/search", icon: Search },
+  { titleKey: "navigation.settings", url: "/settings", icon: Settings },
+] as const;
 
-  {
-    title: "Inbox",
-    url: "/inbox",
-    icon: Inbox,
-  },
+type AppSidebarProps = {
+  side?: "left" | "right";
+};
 
-  {
-    title: "Calendar",
-    url: "/calendar",
-    icon: Calendar,
-  },
-  {
-    title: "Search",
-    url: "/search",
-    icon: Search,
-  },
-  {
-    title: "Settings",
-    url: "/settings",
-    icon: Settings,
-  },
-];
-export function AppSidebar() {
+export function AppSidebar({ side = "left" }: AppSidebarProps) {
+  const { t } = useTranslation();
+
   return (
-    <Sidebar>
+    <Sidebar side={side} collapsible="offcanvas">
       <SidebarContent>
         <SidebarGroup>
-          <SidebarGroupLabel>{t("Navigation")}</SidebarGroupLabel>
+          <SidebarGroupLabel>{t("navigation.label")}</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
               {items.map((item) => (
-                <SidebarMenuItem key={item.title}>
+                <SidebarMenuItem key={item.titleKey}>
                   <SidebarMenuButton asChild>
                     <Link to={item.url}>
                       <item.icon />
-                      <span>{t(item.title)}</span>
+                      <span>{t(item.titleKey)}</span>
                     </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
@@ -101,12 +61,9 @@ export function AppSidebar() {
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
-        {/* 🔽 Language switcher */}
         <div className="px-2 mt-4">
           <LanguageDropdown />
         </div>
-
-        {/* Logout button at the bottom */}
         <div className="mt-auto">
           <LogoutButton />
         </div>

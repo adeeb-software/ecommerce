@@ -9,9 +9,10 @@ import {
 } from "../../../shared/components/ui/sidebar";
 import { LogOut } from "lucide-react";
 import { Button } from "../ui/button";
-import { t } from "i18next";
+import { useTranslation } from "react-i18next";
 
 export default function LogoutButton() {
+  const { t } = useTranslation();
   const auth = useContext(AuthContext);
   const navigate = useNavigate();
 
@@ -28,7 +29,7 @@ export default function LogoutButton() {
         <SidebarMenuButton onClick={handleLogout}>
           <Button>
             <LogOut className="mr-2 h-4 w-4" />
-            {t("Log out")}
+            {t("navigation.logout")}
           </Button>
         </SidebarMenuButton>
       </SidebarMenuItem>

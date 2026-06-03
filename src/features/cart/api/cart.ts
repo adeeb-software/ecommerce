@@ -1,5 +1,12 @@
-import apiClient from "../../../core/api/client";
-import type { ProductsResposne } from "./products";
+import type { ProductsResposne } from "../../products/api/products";
+import {
+  mockAddItemToCart,
+  mockClearCart,
+  mockCreateCart,
+  mockGetCart,
+  mockRemoveItemFromCart,
+} from "../../../mock/cart/cart.mock";
+
 export interface CartItem {
   product: ProductsResposne;
   quantity: number;
@@ -12,40 +19,21 @@ export interface Cart {
   totalPrice: number;
 }
 
-export const createCart = async (): Promise<Cart> => {
-  const res = await apiClient.post("/carts");
-  return res.data;
-};
+export const createCart = async (): Promise<Cart> => mockCreateCart();
 
-export const getCart = async (cartId: string): Promise<Cart> => {
-  const response = await apiClient.get(`/carts/${cartId}`);
-  return response.data;
-};
+export const getCart = async (cartId: string): Promise<Cart> =>
+  mockGetCart(cartId);
 
 export const addItemToCart = async (
   cartId: number,
   productId: number,
   quantity: number = 1,
-): Promise<Cart> => {
-  const res = await apiClient.post(`/carts/${cartId}/items`, {
-    productId,
-    quantity,
-  });
-  return res.data;
-};
-// Remove all items
-export const clearCart = async (cartId: number): Promise<void> => {
-  await apiClient.delete(`/carts/${cartId}/items`);
-};
+): Promise<Cart> => mockAddItemToCart(cartId, productId, quantity);
 
-// Remove one item
+export const clearCart = async (cartId: number): Promise<void> =>
+  mockClearCart(cartId);
+
 export const removeItemFromCart = async (
   cartId: number,
   productId: number,
-): Promise<Cart> => {
-  const response = await apiClient.delete(
-    `/carts/${cartId}/items/${productId}`,
-  );
-
-  return response.data;
-};
+): Promise<Cart> => mockRemoveItemFromCart(cartId, productId);

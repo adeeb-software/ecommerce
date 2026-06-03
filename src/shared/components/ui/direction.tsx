@@ -3,20 +3,16 @@ import { useTranslation } from "react-i18next";
 
 type DirectionProviderProps = {
   children: React.ReactNode;
-  direction?: "rtl" | "ltr";
 };
 
-export function DirectionProvider({
-  children,
-  direction,
-}: DirectionProviderProps) {
+export function DirectionProvider({ children }: DirectionProviderProps) {
   const { i18n } = useTranslation();
 
   React.useEffect(() => {
     const dir = i18n.dir();
     document.documentElement.dir = dir;
-    document.documentElement.lang = i18n.language;
-  }, [direction, i18n.language]);
+    document.documentElement.lang = i18n.resolvedLanguage ?? i18n.language;
+  }, [i18n.language, i18n.resolvedLanguage]);
 
   return <>{children}</>;
 }

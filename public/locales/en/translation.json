@@ -1,0 +1,125 @@
+{
+  "app": {
+    "brand": "E-Commerce"
+  },
+  "language": {
+    "label": "Language",
+    "select": "Select language",
+    "english": "English",
+    "arabic": "Arabic"
+  },
+  "navigation": {
+    "label": "Navigation",
+    "home": "Home",
+    "secondPage": "Second page",
+    "products": "Products",
+    "cart": "Cart",
+    "inbox": "Inbox",
+    "calendar": "Calendar",
+    "search": "Search",
+    "categories": "Categories",
+    "profile": "Profile",
+    "settings": "Settings",
+    "language": "Language",
+    "logout": "Log out",
+    "menu": "Menu",
+    "main": "Main"
+  },
+  "pages": {
+    "second": {
+      "welcome": "Welcome to Second Page",
+      "title": "Second page"
+    }
+  },
+  "auth": {
+    "login": "Login",
+    "signup": "Sign Up",
+    "name": "Name",
+    "password": "Password",
+    "email": "Email",
+    "remember": "Remember me",
+    "loginTitle": "Login to your account",
+    "loginDescription": "Enter your email below to login to your account",
+    "forgotPassword": "Forgot your password?",
+    "loginWithGoogle": "Login with Google",
+    "noAccount": "Don't have an account?",
+    "haveAccount": "Already have an account?",
+    "createAccount": "Create an account",
+    "createAccountDescription": "Enter your details below to create your account",
+    "creatingAccount": "Creating account..."
+  },
+  "cart": {
+    "title": "Your Cart",
+    "total": "Total",
+    "loading": "Loading cart...",
+    "checkout": "Checkout",
+    "empty": "Your cart is empty",
+    "remove": "Remove",
+    "price": "Price",
+    "quantity": "Quantity",
+    "clear": "Clear Cart",
+    "add": "Add to Cart"
+  },
+  "products": {
+    "title": "Products",
+    "loading": "Loading products...",
+    "loadError": "Failed to load products",
+    "deleteSuccess": "Product deleted successfully",
+    "deleteError": "Failed to delete product",
+    "createNew": "Create New Product",
+    "addNew": "Add New Product",
+    "create": "Create Product",
+    "saving": "Saving..."
+  },
+  "home": {
+    "hero": {
+      "badge": "A jewelry collection as tender as your heart",
+      "title": {
+        "part1": "Where gold pieces",
+        "part2": "whisper stories",
+        "part3": "of your womanhood"
+      },
+      "description": "Here we don't just sell jewelry, we craft moments that shine in your memory: a diamond touch on your fingers, a Brazilian gold chain that embraces your pulse, and feminine details that sparkle with every new look.",
+      "cta": "Explore the collection",
+      "shipping": "Secure and guaranteed shipping on all pieces",
+      "guarantee": "Guaranteed authenticity and high quality"
+    },
+    "featured": {
+      "subtitle": "Selections from this evening",
+      "title": "Selected pieces to touch your soul first",
+      "description": "We chose five pieces from our collection: a mix of diamonds, Brazilian gold, and feminine details.",
+      "loading": "We're preparing the finest pieces for you...",
+      "error": "Failed to load the pieces, please try again later.",
+      "selected": "Selected with care",
+      "category": {
+        "diamond": "Diamond",
+        "gold": "Brazilian gold",
+        "accessories": "Luxury accessories"
+      },
+      "addToCart": "Add to cart",
+      "viewMore": "View more from this category",
+      "viewAll": "Discover all the jewelry"
+    },
+    "why": {
+      "subtitle": "Why choose our jewelry?",
+      "title": "Because every detail is made for you",
+      "description": "Jewelry is more than just shine; it is a wearable memory.",
+      "feature1": {
+        "title": "Authentic diamonds and gold selected with care",
+        "description": "Each piece is selected according to strict standards of quality and authenticity."
+      },
+      "feature2": {
+        "title": "Designs that celebrate your femininity",
+        "description": "Soft curves and delicate details that complement every look."
+      },
+      "feature3": {
+        "title": "Secure shipping and easy returns",
+        "description": "Your order arrives safely, with support whenever you need it."
+      },
+      "feature4": {
+        "title": "Pieces for every moment",
+        "description": "From everyday elegance to evening sparkle, find what fits your story."
+      }
+    }
+  }
+}

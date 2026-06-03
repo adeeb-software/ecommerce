@@ -1,5 +1,3 @@
-// src/products/ProductCard.tsx
-
 import {
   Card,
   CardAction,
@@ -11,8 +9,9 @@ import {
 } from "../../../shared/components/ui/card";
 import type { ProductsResposne } from "../api/products.ts";
 import { Button } from "../../../shared/components/ui/button.tsx";
+import { ProductImage } from "@/shared/components/products/product-image";
 import { toast } from "sonner";
-import { t } from "i18next";
+import { useTranslation } from "react-i18next";
 
 interface ProductCardProps {
   product: ProductsResposne;
@@ -21,22 +20,27 @@ interface ProductCardProps {
 }
 
 const ProductCard = ({ product, onAddToCart, onDelete }: ProductCardProps) => {
+  const { t } = useTranslation();
+
   return (
-    <li className=" group">
-      <Card
-        className="flex flex-col h-full shadow
-                hover:-translate-y-1 hover:shadow-xl
-                transition duration-300 cursor-pointer"
-      >
-        <CardHeader>
-          <CardTitle>{product.name}</CardTitle>
-          <CardDescription>{product.description}</CardDescription>
-          <CardAction></CardAction>
+    <li className="group">
+      <Card className="flex h-full flex-col overflow-hidden shadow transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+        <ProductImage
+          product={product}
+          alt={product.name}
+          className="aspect-[4/3] w-full"
+        />
+        <CardHeader className="pb-2">
+          <CardTitle className="line-clamp-1">{product.name}</CardTitle>
+          <CardDescription className="line-clamp-2">
+            {product.description}
+          </CardDescription>
+          <CardAction />
         </CardHeader>
-        <CardContent className="text-lg font-semibold mt-auto">
+        <CardContent className="text-lg font-semibold">
           ${product.price}
         </CardContent>
-        <CardFooter className="mt-auto ">
+        <CardFooter className="mt-auto gap-2">
           <Button
             className="w-full sm:w-auto"
             onClick={() => {
@@ -46,19 +50,13 @@ const ProductCard = ({ product, onAddToCart, onDelete }: ProductCardProps) => {
               });
             }}
           >
-            {t("Add to Cart")}
+            {t("cart.add")}
           </Button>
           <Button
             variant="destructive"
             size="icon"
             onClick={() => onDelete(product.id)}
-            className="
-                    top-2 right-2
-                    opacity-0
-                    group-hover:opacity-100
-                    transition-opacity
-                    cursor-pointer
-                  "
+            className="opacity-0 transition-opacity group-hover:opacity-100"
           >
             🗑️
           </Button>

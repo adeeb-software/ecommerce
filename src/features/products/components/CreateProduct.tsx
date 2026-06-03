@@ -11,13 +11,14 @@ import { Input } from "../../../shared/components/ui/input";
 import { Textarea } from "../../../shared/components/ui/textarea";
 import { createProduct } from "../api/products";
 import { toast } from "sonner";
-import { t } from "i18next";
+import { useTranslation } from "react-i18next";
 
 interface Props {
   onProductCreated: () => void;
 }
 
 const CreateProductModal = ({ onProductCreated }: Props) => {
+  const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
 
@@ -58,13 +59,13 @@ const CreateProductModal = ({ onProductCreated }: Props) => {
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <Button className="fixed bottom-6 right-6 rounded-full  h-14 text-xl ">
-          {t("Create New Product")}
+          {t("products.createNew")}
         </Button>
       </DialogTrigger>
 
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>{t("Add New Product")}</DialogTitle>
+          <DialogTitle>{t("products.addNew")}</DialogTitle>
         </DialogHeader>
 
         <div className="space-y-3">
@@ -101,7 +102,7 @@ const CreateProductModal = ({ onProductCreated }: Props) => {
           />
 
           <Button onClick={handleSubmit} disabled={loading} className="w-full">
-            {loading ? "Saving..." : t("Create Product")}
+            {loading ? t("products.saving") : t("products.create")}
           </Button>
         </div>
       </DialogContent>

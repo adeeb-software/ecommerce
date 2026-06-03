@@ -8,15 +8,7 @@ import SecondPage from "@/app/pages/SecondPage";
 import Signup from "../features/auth/pages/Signup";
 import ProductsPage from "@/features/products/pages/ProductsPage";
 import CartPage from "@/features/cart/pages/CartPage";
-//import i18next from "i18next";
-import { useTranslation } from "react-i18next";
 export default function AppRoutes() {
-  useTranslation();
-  // useEffect(() => {
-  //   i18n.changeLanguage("ar");
-  // }, []);
-  // يمكنك تغيير "en" إلى اللغة التي تريدها
-
   return (
     <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
       <Routes>
@@ -28,9 +20,9 @@ export default function AppRoutes() {
           <Route
             path="/"
             element={
-              <ProtectedRoute>
-                <Home />
-              </ProtectedRoute>
+              // <ProtectedRoute>
+              <Home />
+              //  </ProtectedRoute>
             }
           />
           {/* Add more routes here as needed */}
